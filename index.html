@@ -1,25 +1,71 @@
+<!-- =================== START: index.html =================== -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anuj Terminal Portfolio</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Anuj • Terminal</title>
+  <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
-  <div id="terminal">
-    <div class="topbar">
-      <span class="hello">Hello, Anuj</span>
-      <span class="college">MET MCA</span>
-      <span class="goal">Cloud/DevSecOps Aspirant</span>
+  <!-- Interactive Psychedelic Background -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <!-- ====== STEP 1: NAME PROMPT (Only thing visible at first) ====== -->
+  <section id="nameScreen" class="screen centered">
+    <div class="name-card">
+      <h1 class="brand">Terminal</h1>
+      <label for="usernameInput" class="name-label">Enter Your Name</label>
+      <div class="name-row">
+        <input id="usernameInput" type="text" placeholder="e.g. Akash"
+               autocomplete="off" spellcheck="false" />
+        <button id="startBtn" class="btn-primary">Enter</button>
+      </div>
+      <p class="hint">Press Enter ↵ to continue</p>
     </div>
-    <div class="output" id="output"></div>
-    <div class="input-line">
-      <span class="prompt">anuj@portfolio:~$</span>
-      <input type="text" id="cmd" autofocus autocomplete="off" />
+  </section>
+
+  <!-- ====== STEP 2: BOOT SEQUENCE (typewriter) ====== -->
+  <section id="bootScreen" class="screen centered hidden" aria-live="polite">
+    <div class="boot-card">
+      <pre id="bootText" class="typewriter"></pre>
     </div>
-  </div>
+  </section>
+
+  <!-- ====== STEP 3: TERMINAL WINDOW (smaller floating window) ====== -->
+  <section id="terminalScreen" class="screen hidden">
+    <div class="terminal-window">
+      <!-- Terminal Nav Bar -->
+      <div class="term-nav">
+        <div class="traffic">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <div class="term-title" id="termTitle">anuj@portfolio — ~</div>
+        <div class="term-spacer"></div>
+        <!-- 🌙 Dark Mode Toggle Button -->
+  <button id="darkModeToggle" class="toggle-btn">🌙</button>
+      </div>
+
+      <!-- Terminal Body -->
+      <div class="term-body">
+        <pre id="output" class="output" aria-live="polite"></pre>
+        <div class="input-line">
+          <span id="prompt" class="prompt">(visitor@anuj:~$)</span>
+          <input id="commandInput" type="text" autocomplete="off" spellcheck="false" />
+        </div>
+      </div>
+
+      <!-- Terminal Footer -->
+      <div class="term-footer">
+        <span id="modeIndicator">Mode: Professional</span>
+        <span>• © 2025 Anuj Singh</span>
+      </div>
+    </div>
+  </section>
 
   <script src="script.js"></script>
 </body>
 </html>
+<!-- =================== END: index.html =================== -->

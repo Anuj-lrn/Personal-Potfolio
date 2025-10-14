@@ -1,18 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Baller Mode</title>
-  <link rel="stylesheet" href="baller.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baller Mode • Anuj</title>
+  <link rel="stylesheet" href="baller.css">
 </head>
 <body>
-  <div class="baller-header">💥 BALLER MODE ACTIVATED 💥</div>
-  <div class="terminal" id="terminal"></div>
-  <div class="input-line">
-    <span class="prompt">BALLER > </span>
-    <input type="text" id="cmd" autofocus />
+  <!-- Interactive Canvas Background -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <!-- Terminal -->
+  <div id="baller-terminal">
+    <div id="output"></div>
+    <div id="input-line">
+      <span class="prompt">baller ></span>
+      <input type="text" id="commandInput" autofocus />
+    </div>
   </div>
+
   <script src="baller.js"></script>
 </body>
 </html>
